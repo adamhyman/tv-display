@@ -1,0 +1,15 @@
+Setting,Value,Notes
+ShulName,Knesset Israel,Shown at the top of the screen
+LocationName,"Los Angeles, CA 90034",Shown under the shul name
+Latitude,34.0302,"Decimal degrees; north is positive (look up the shul's address on Google Maps, right-click the building)"
+Longitude,-118.3997,Decimal degrees; west is negative
+ElevationMeters,0,Leave at 0 unless your Rav wants elevation-adjusted sunrise/sunset
+TimeZone,America/Los_Angeles,"e.g. America/New_York, America/Chicago, America/Los_Angeles, Asia/Jerusalem"
+CandleLightingMinutes,18,Minutes before shkiah
+InIsrael,No,Affects the parsha and Yom Tov days
+AdarYahrtzeitInLeapYear,Adar I,For someone who passed away in Adar of a regular year: Adar I or Adar II (ask your Rav)
+YahrtzeitDaysAhead,30,How many days ahead the Upcoming Yahrtzeits list looks
+MainScreenSeconds,60,How long the main screen shows before switching to the memorial board
+MemorialPageSeconds,15,How long each memorial board page shows
+MemorialPagesPerRotation,2,Memorial board pages shown each time before returning to the main screen
+Message,Please silence your cell phone. Kiddush this Shabbos is sponsored by the Sisterhood.,Shown along the bottom of the screen
