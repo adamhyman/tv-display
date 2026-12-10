@@ -11,7 +11,7 @@ It shows:
 - **Memorial board**: every name, a page at a time, alternating with the main screen. Names with a yahrtzeit in the coming week are highlighted.
 - **Switches the TV on and off** at set times each day of the week
 
-The gabbai keeps everything up to date in a Google Sheet. The TV checks the sheet every 10 minutes and keeps the last copy, so it keeps working if the internet drops.
+The gabbai keeps everything up to date in a Google Sheet. The TV checks the sheet every hour and keeps the last copy, so it keeps working if the internet drops. To pick up a change right away, press **OK** (the center button) on the remote.
 
 ---
 
@@ -37,7 +37,7 @@ Until a sheet ID is set, the app shows the demo data from `sheet-template/`.
 | **Davening** | Section, Tefillah, Time | Times are shown exactly as typed. Rows are grouped by Section (e.g. *Weekdays*, *Shabbat*) in sheet order. |
 | **Memorial** | English Name, Hebrew Name, Hebrew Day, Hebrew Month, Year of Passing | The Hebrew day is a number (1–30). The month is spelled in English (*Tishrei, Cheshvan, Kislev, Teves, Shevat, Adar, Adar I, Adar II, Nissan, Iyar, Sivan, Tammuz, Av, Elul*) or Hebrew. The board shows names in sheet order. |
 
-**TV on/off times:** `TvOnSunday`, `TvOffSunday`, … `TvOnSaturday`, `TvOffSaturday`, in the shul's time zone. Write times like `6:00 AM`, `10:30 PM` or `18:30`. For more than one on or off in a day, put them in one cell separated by commas (`6:00 AM, 1:30 PM`) or add another row with the same name. Each one is a single switch at that moment, like a Shabbat clock, and it also runs on Shabbat and Yom Tov. A blank leaves the TV as it is that day, and the TV can still be turned on or off with the remote in between. The TV picks up changes within 10 minutes. This needs step 6 of the install below.
+**TV on/off times:** `TvOnSunday`, `TvOffSunday`, … `TvOnSaturday`, `TvOffSaturday`, in the shul's time zone. Write times like `6:00 AM`, `10:30 PM` or `18:30`. For more than one on or off in a day, put them in one cell separated by commas (`6:00 AM, 1:30 PM`) or add another row with the same name. Each one is a single switch at that moment, like a Shabbat clock, and it also runs on Shabbat and Yom Tov. A blank leaves the TV as it is that day, and the TV can still be turned on or off with the remote in between. The TV picks up changes within an hour, or right away when OK is pressed on the remote. This needs step 6 of the install below.
 
 **Yahrtzeit rules used:**
 - Passed away in **Adar** of a regular year → in a leap year, observed in Adar I or Adar II according to the `AdarYahrtzeitInLeapYear` setting. Ask your Rav.
