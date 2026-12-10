@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZmanTV"
+rootProject.name = "DisplayTV"
 include(":app")

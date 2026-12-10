@@ -27,21 +27,18 @@ class SheetRepository(private val context: Context, private val sheetId: String)
 
         fun rows(tab: String): List<List<String>> {
             val text = if (isDemo) {
-                context.assets.open("$tab.csv").bufferedReader().use { it.readText() }
+                demoText(tab)
             } else {
                 download(tab)?.also { cacheFile(tab).writeText(it) }
                     ?: run {
                         allDownloaded = false
-                        cacheFile(tab).takeIf { it.exists() }?.readText().orEmpty()
+                        savedText(tab)
                     }
             }
-            // Drop the header row and blank rows.
-            return parseCsv(text).drop(1)
-                .map { row -> row.map { it.trim() } }
-                .filter { row -> row.any { it.isNotEmpty() } }
+            return dataRows(text)
         }
 
-        val settings = Settings(rows("Settings").associate { it.col(0) to it.col(1) })
+        val settings = settingsFrom(rows("Settings"))
         val davening = rows("Davening").map { DaveningTime(it.col(0), it.col(1), it.col(2)) }
         val memorial = rows("Memorial").map {
             MemorialEntry(
@@ -56,6 +53,21 @@ class SheetRepository(private val context: Context, private val sheetId: String)
         if (!isDemo && allDownloaded) lastUpdated = Instant.now()
         ShulData(settings, davening, memorial, isDemo, lastUpdated, isOffline = !isDemo && !allDownloaded)
     }
+
+    /** The Settings tab as last downloaded (or the demo data), without going online. */
+    fun savedSettings(): Settings =
+        settingsFrom(dataRows(if (sheetId.isBlank()) demoText("Settings") else savedText("Settings")))
+
+    private fun settingsFrom(rows: List<List<String>>) = Settings(rows.map { it.col(0) to it.col(1) })
+
+    /** The rows of a tab's CSV, without the header row and blank rows. */
+    private fun dataRows(text: String) = parseCsv(text).drop(1)
+        .map { row -> row.map { it.trim() } }
+        .filter { row -> row.any { it.isNotEmpty() } }
+
+    private fun demoText(tab: String) = context.assets.open("$tab.csv").bufferedReader().use { it.readText() }
+
+    private fun savedText(tab: String) = cacheFile(tab).takeIf { it.exists() }?.readText().orEmpty()
 
     /**
      * Downloads a tab as CSV. The export URL returns values exactly as typed, but needs the

@@ -13,10 +13,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import tv.zman.display.data.ShulData
 import tv.zman.display.data.SheetRepository
 import tv.zman.display.jewish.DayInfo
+import tv.zman.display.power.TvPower
 import tv.zman.display.ui.FixedCanvas
 import tv.zman.display.ui.MainScreen
 import tv.zman.display.ui.MemorialPageSize
@@ -35,18 +37,19 @@ class MainActivity : ComponentActivity() {
         val repository = SheetRepository(applicationContext, BuildConfig.SHEET_ID)
         setContent {
             FixedCanvas {
-                ZmanTvApp(repository)
+                DisplayTvApp(repository)
             }
         }
     }
 }
 
 @Composable
-private fun ZmanTvApp(repository: SheetRepository) {
+private fun DisplayTvApp(repository: SheetRepository) {
+    val context = LocalContext.current.applicationContext
     var data by remember { mutableStateOf<ShulData?>(null) }
     LaunchedEffect(Unit) {
         while (true) {
-            data = repository.load()
+            data = repository.load().also { TvPower.schedule(context, it.settings) }
             delay(RefreshMillis)
         }
     }

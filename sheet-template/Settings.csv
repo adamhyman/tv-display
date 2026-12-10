@@ -12,4 +12,19 @@ YahrtzeitDaysAhead,30,How many days ahead the Upcoming Yahrtzeits list looks
 MainScreenSeconds,60,How long the main screen shows before switching to the memorial board
 MemorialPageSeconds,15,How long each memorial board page shows
 MemorialPagesPerRotation,2,Memorial board pages shown each time before returning to the main screen
+TvOnSunday,6:00 AM,"When the TV switches itself on, e.g. 6:00 AM or 18:30. For more than one, separate them with commas (6:00 AM, 1:30 PM) or add another row. Leave blank to not switch it on that day"
+TvOffSunday,10:00 PM,"When the TV switches itself off. Leave blank to not switch it off that day"
+TvOnMonday,6:00 AM,
+TvOffMonday,10:00 PM,
+TvOnTuesday,6:00 AM,
+TvOffTuesday,10:00 PM,
+TvOnWednesday,6:00 AM,
+TvOffWednesday,10:00 PM,
+TvOnThursday,6:00 AM,
+TvOffThursday,10:00 PM,
+TvOnFriday,6:00 AM,
+TvOffFriday,11:00 PM,
+TvOnSaturday,7:00 AM,
+TvOffSaturday,11:00 PM,
+RokuTvAddress,,"Only for a Roku TV, and only if the app picks the wrong one: the TV's IP address (Settings → Network → About on the TV)"
 Message,Please silence your cell phone. Kiddush this Shabbos is sponsored by the Sisterhood.,Shown along the bottom of the screen

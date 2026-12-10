@@ -15,7 +15,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        val sheetId = providers.gradleProperty("zmantv.sheetId").getOrElse("")
+        val sheetId = providers.gradleProperty("displaytv.sheetId").getOrElse("")
         buildConfigField("String", "SHEET_ID", "\"$sheetId\"")
     }
 

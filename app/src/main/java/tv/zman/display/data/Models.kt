@@ -1,7 +1,11 @@
 package tv.zman.display.data
 
+import java.time.DayOfWeek
 import java.time.Instant
+import java.time.LocalTime
 import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
 
 /** Everything the display needs from the Google Sheet. */
 data class ShulData(
@@ -28,11 +32,15 @@ data class MemorialEntry(
     val year: String,
 )
 
-/** The "Settings" tab: a list of Setting / Value pairs. Keys are case-insensitive. */
-class Settings(values: Map<String, String>) {
-    private val values = values.mapKeys { it.key.trim().lowercase() }
+/**
+ * The "Settings" tab: a list of Setting / Value rows. Keys are case-insensitive. If a setting
+ * is on more than one row, the last one counts, except for the TV times, which use them all.
+ */
+class Settings(rows: List<Pair<String, String>>) {
+    private val values = rows.groupBy({ it.first.trim().lowercase() }, { it.second.trim() })
 
-    private fun get(key: String) = values[key.lowercase()]?.trim()?.takeIf { it.isNotEmpty() }
+    private fun all(key: String) = values[key.lowercase()].orEmpty().filter { it.isNotEmpty() }
+    private fun get(key: String) = all(key).lastOrNull()
     private fun double(key: String, default: Double) = get(key)?.toDoubleOrNull() ?: default
     private fun int(key: String, default: Int) = get(key)?.toIntOrNull() ?: default
     private fun yes(key: String) = get(key)?.lowercase() in setOf("yes", "y", "true", "1")
@@ -60,6 +68,39 @@ class Settings(values: Map<String, String>) {
     val mainScreenSeconds get() = int("MainScreenSeconds", 60).coerceAtLeast(5)
     val memorialPageSeconds get() = int("MemorialPageSeconds", 15).coerceAtLeast(3)
     val memorialPagesPerRotation get() = int("MemorialPagesPerRotation", 2).coerceAtLeast(0)
+
+    /**
+     * When the TV switches itself on that day ("TvOnSunday"). There can be several, in one
+     * cell ("6:00 AM, 1:30 PM") or on repeated rows; none leaves the TV alone that day.
+     */
+    fun tvOnTimes(day: DayOfWeek) = times("TvOn" + day.englishName())
+
+    /** When the TV switches itself off that day ("TvOffSunday"), like [tvOnTimes]. */
+    fun tvOffTimes(day: DayOfWeek) = times("TvOff" + day.englishName())
+
+    /** The Roku TV's network address, if the TV shouldn't just be found on the network. */
+    val rokuTvAddress get() = get("RokuTvAddress")
+
+    private fun times(key: String) = all(key).flatMap { it.split(',', ';', '\n') }.mapNotNull(::parseClockTime)
+
+    private fun DayOfWeek.englishName() = getDisplayName(TextStyle.FULL, Locale.US)
+}
+
+private val clockTimePattern = Regex("""(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m?\.?)?""", RegexOption.IGNORE_CASE)
+
+/** Reads a time as a gabbai might type it: "6:00 AM", "6am", "10:30 p.m.", "18:30". */
+internal fun parseClockTime(text: String): LocalTime? {
+    val match = clockTimePattern.matchEntire(text.trim()) ?: return null
+    val (hourText, minuteText, amPm) = match.destructured
+    var hour = hourText.toInt()
+    val minute = minuteText.ifEmpty { "0" }.toInt()
+    if (minute > 59) return null
+    when (amPm.lowercase()) {
+        "a" -> if (hour in 1..12) hour %= 12 else return null
+        "p" -> if (hour in 1..12) hour = hour % 12 + 12 else return null
+        else -> if (hour > 23) return null
+    }
+    return LocalTime.of(hour, minute)
 }
 
 /** Hebrew months as written in the sheet. [number] uses KosherJava's numbering (Nissan = 1). */
