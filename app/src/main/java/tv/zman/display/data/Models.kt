@@ -39,6 +39,10 @@ data class MemorialEntry(
 class Settings(rows: List<Pair<String, String>>) {
     private val values = rows.groupBy({ it.first.trim().lowercase() }, { it.second.trim() })
 
+    /** A copy with every value passed through [transform]. */
+    fun mapValues(transform: (String) -> String) =
+        Settings(values.flatMap { (key, list) -> list.map { key to transform(it) } })
+
     private fun all(key: String) = values[key.lowercase()].orEmpty().filter { it.isNotEmpty() }
     private fun get(key: String) = all(key).lastOrNull()
     private fun double(key: String, default: Double) = get(key)?.toDoubleOrNull() ?: default

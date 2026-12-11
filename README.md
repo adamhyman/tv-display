@@ -37,6 +37,8 @@ Until a sheet ID is set, the app shows the demo data from `sheet-template/`.
 | **Davening** | Section, Tefillah, Time | Times are shown exactly as typed. Rows are grouped by Section (e.g. *Weekdays*, *Shabbat*) in sheet order. |
 | **Memorial** | English Name, Hebrew Name, Hebrew Day, Hebrew Month, Year of Passing | The Hebrew day is a number (1–30). The month is spelled in English (*Tishrei, Cheshvan, Kislev, Teves, Shevat, Adar, Adar I, Adar II, Nissan, Iyar, Sivan, Tammuz, Av, Elul*) or Hebrew. The board shows names in sheet order. |
 
+**Changing icons and words:** in the Davening tab and the Settings text (Message, ShulName, LocationName), write choices in braces separated by `|`, e.g. `{🥞|🐟|🍳} Breakfast`. The TV shows one of them and switches to another each time the main screen comes back, going through all of them without showing the same one twice in a row. A choice can be empty: `{🎉|} Kiddush` shows the icon only some of the time.
+
 **TV on/off times:** `TvOnSunday`, `TvOffSunday`, … `TvOnSaturday`, `TvOffSaturday`, in the shul's time zone. Write times like `6:00 AM`, `10:30 PM` or `18:30`. For more than one on or off in a day, put them in one cell separated by commas (`6:00 AM, 1:30 PM`) or add another row with the same name. Each one is a single switch at that moment, like a Shabbat clock, and it also runs on Shabbat and Yom Tov. A blank leaves the TV as it is that day, and the TV can still be turned on or off with the remote in between. The TV picks up changes within an hour, or right away when OK is pressed on the remote. This needs step 6 of the install below.
 
 **Yahrtzeit rules used:**

@@ -43,4 +43,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("com.kosherjava:zmanim:2.5.0")
+
+    testImplementation("junit:junit:4.13.2")
 }

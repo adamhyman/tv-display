@@ -30,6 +30,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import tv.zman.display.data.ShulData
 import tv.zman.display.data.SheetRepository
+import tv.zman.display.data.forDisplay
 import tv.zman.display.jewish.DayInfo
 import tv.zman.display.power.TvPower
 import tv.zman.display.ui.FixedCanvas
@@ -133,10 +134,13 @@ private fun DisplayTvApp(repository: SheetRepository, refreshRequests: Channel<U
     val settings = shul.settings
     val memorialPages = (shul.memorial.size + MemorialPageSize - 1) / MemorialPageSize
     var screen by remember { mutableIntStateOf(MainScreenPage) }
+    // Counts each time the main screen comes back; "{a|b|c}" choices in the sheet change with it.
+    var round by remember { mutableIntStateOf(0) }
     LaunchedEffect(memorialPages, settings.mainScreenSeconds, settings.memorialPageSeconds, settings.memorialPagesPerRotation) {
         var nextPage = 0
         while (true) {
             screen = MainScreenPage
+            round++
             delay(settings.mainScreenSeconds * 1000L)
             repeat(minOf(settings.memorialPagesPerRotation, memorialPages)) {
                 screen = nextPage
@@ -146,12 +150,13 @@ private fun DisplayTvApp(repository: SheetRepository, refreshRequests: Channel<U
         }
     }
 
+    val shown = remember(shul, round) { shul.forDisplay(round) }
     Box(Modifier.fillMaxSize()) {
         Crossfade(screen, label = "screen") { page ->
             if (page == MainScreenPage || page >= memorialPages) {
-                MainScreen(shul, day, zonedNow)
+                MainScreen(shown, day, zonedNow)
             } else {
-                MemorialScreen(shul, page, upcomingThisWeek)
+                MemorialScreen(shown, page, upcomingThisWeek)
             }
         }
         Crossfade(notice?.text, Modifier.align(Alignment.BottomCenter).padding(bottom = 44.dp), label = "notice") { text ->
