@@ -2,6 +2,8 @@
 
 A full-screen synagogue display for Google TV / Android TV (built for the Google TV Streamer 4K).
 
+<img width="863" height="895" alt="ddd (1)" src="https://github.com/user-attachments/assets/034c7b9d-9810-464a-857f-a5eb249c3ee6" />
+
 It shows:
 
 - **Clock, English and Hebrew dates, parasha** and special days (Rosh Chodesh, Yom Tov, Sefirat HaOmer)
